@@ -11,6 +11,9 @@ metadata:
     - name: Dev
       jobs:
         - job1
+    - name: QA
+      jobs:
+        - job
 jobs:
   job1:
     steps:
@@ -18,3 +21,11 @@ jobs:
         uses: docker://golang:1.20.3-alpine3.17
         name: Hello world
         shell: sh
+  job:
+    needs:
+      - job1
+    steps:
+      - name: Say hello
+        uses: docker://golang:1.20.3-alpine3.17
+        shell: sh
+        run: echo "hello world"
